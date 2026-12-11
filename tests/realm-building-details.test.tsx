@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { RealmPreview } from '../src/dev/realm/RealmPreview';
@@ -6,6 +7,12 @@ import * as model from '../src/dev/realm/model';
 import * as locales from '../src/i18n/locales';
 import { realmCopy } from '../src/dev/realm/copy';
 import { expansionCopy } from '../src/dev/realm/expansionCopy';
+// These intentionally rich/impossible fixtures exercise presentation and all upgrade
+// controls. Persistence validation is covered separately with valid stored snapshots.
+vi.mock('../src/dev/realm/useRealmStore', () => ({ useRealmStore: () => {
+  const [state, setState] = useState(model.initialRealm);
+  return { state, status: 'saved', store: { change: async (action: (s: model.Realm) => model.Realm) => { const next = action(state); setState(next); return next; } } };
+} }));
 const createRealm = model.initialRealm;
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 for (const locale of ['en', 'sr-Latn'] as const) for (const theme of ['light', 'dark']) {

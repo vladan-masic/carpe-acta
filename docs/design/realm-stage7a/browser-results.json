@@ -1,0 +1,231 @@
+{
+  "profile": "/tmp/realm7a-profile-VxtNdl",
+  "results": [
+    {
+      "check": "reload",
+      "pass": true,
+      "state": {
+        "village": {
+          "stock": {
+            "coins": 72,
+            "wood": 27,
+            "stone": 12,
+            "food": 8,
+            "iron": 0
+          },
+          "levels": {
+            "hall": 1,
+            "farm": 1,
+            "sawmill": 1,
+            "quarry": 1,
+            "mine": 0,
+            "workshop": 0,
+            "marketplace": 0,
+            "academy": 0,
+            "guild": 0,
+            "tavern": 0
+          },
+          "explored": 0,
+          "research": [],
+          "destinations": [],
+          "contracts": []
+        },
+        "rewards": {
+          "claims": {
+            "sample-task-1": {
+              "active": true,
+              "coins": 80,
+              "xp": 20
+            }
+          },
+          "history": [
+            {
+              "id": "sim-event-9eed84f2-359c-4033-b25a-ec46e94eecbd",
+              "activityId": "sample-task-1",
+              "action": "complete",
+              "outcome": "awarded",
+              "coins": 80,
+              "xp": 20
+            }
+          ],
+          "grossCoins": 80,
+          "grossXP": 20,
+          "adjustment": 0
+        },
+        "xp": 20,
+        "sequence": 2,
+        "journal": [
+          {
+            "id": 2,
+            "kind": "built",
+            "building": "quarry"
+          }
+        ]
+      }
+    },
+    {
+      "check": "navigation",
+      "pass": true
+    },
+    {
+      "check": "browser restart using same disposable profile",
+      "pass": true
+    },
+    {
+      "check": "simultaneous actions under real Web Locks",
+      "pass": true,
+      "statuses": [
+        "Newer village state detected\n\nAnother tab changed the saved village. Changes are paused. Export any unsaved action before loading the saved village, which discards that action.",
+        "Saved locally\n\nThis fictional village is saved only in this browser, on this site address."
+      ],
+      "revision": 4
+    },
+    {
+      "check": "quota failure, recovery export, exact retry",
+      "pass": true
+    },
+    {
+      "check": "confirmed reset, cancel, durability and second-tab invalidation",
+      "pass": true
+    },
+    {
+      "check": "ten restored visual tiers, 320px keyboard panning and focus return",
+      "pass": true,
+      "restoredTiers": [
+        {
+          "id": "hall",
+          "level": 1,
+          "href": "/docs/design/realm-stage5a/assets/hall-early.png"
+        },
+        {
+          "id": "sawmill",
+          "level": 3,
+          "href": "/docs/design/realm-stage4b3/assets/sawmill.png"
+        },
+        {
+          "id": "quarry",
+          "level": 5,
+          "href": "/docs/design/realm-stage5d/assets/quarry-developed.png"
+        },
+        {
+          "id": "farm",
+          "level": 1,
+          "href": "/docs/design/realm-stage5b/assets/farm-early.png"
+        },
+        {
+          "id": "mine",
+          "level": 3,
+          "href": "/docs/design/realm-stage4b3/assets/mine.png"
+        },
+        {
+          "id": "workshop",
+          "level": 5,
+          "href": "/docs/design/realm-stage5c/assets/workshop-developed.png"
+        },
+        {
+          "id": "marketplace",
+          "level": 1,
+          "href": "/docs/design/realm-stage5c/assets/marketplace-early.png"
+        },
+        {
+          "id": "academy",
+          "level": 3,
+          "href": "/docs/design/realm-stage4b3/assets/academy.png"
+        },
+        {
+          "id": "guild",
+          "level": 5,
+          "href": "/docs/design/realm-stage5d/assets/guild-developed.png"
+        },
+        {
+          "id": "tavern",
+          "level": 1,
+          "href": "/docs/design/realm-stage5d/assets/tavern-early.png"
+        }
+      ]
+    },
+    {
+      "check": "Web Locks unavailable: read-only recovery",
+      "pass": true
+    },
+    {
+      "check": "unsupported-version preservation",
+      "pass": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "light",
+      "lang": "en"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "theme": "light",
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "theme": "light",
+      "lang": "en"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "lang": "en"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "theme": "dark",
+      "lang": "en"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "light",
+      "lang": "sr-Latn"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "theme": "light",
+      "lang": "sr-Latn"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "theme": "light",
+      "lang": "sr-Latn"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "lang": "sr-Latn"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "lang": "sr-Latn"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "theme": "dark",
+      "lang": "sr-Latn"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "light",
+      "width": 1440,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "light",
+      "width": 390,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "light",
+      "width": 320,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "dark",
+      "width": 1440,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "dark",
+      "width": 390,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    },
+    {
+      "locale": "sr-Latn",
+      "theme": "dark",
+      "width": 320,
+      "savedHeight": 44,
+      "keyboardExport": true,
+      "unsupportedPreserved": true,
+      "invalidPreserved": true,
+      "noOverflow": true
+    }
+  ],
+  "errors": []
+}

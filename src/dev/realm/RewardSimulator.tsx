@@ -15,8 +15,8 @@ export function RewardSimulator({ state, copy: c, onEvent }: { state: Realm; cop
       <div className="realm-budget"><span>{c.budget}</span><strong><ResourceIcon resource="coins"/> {state.rewards.grossCoins}/{REWARD_CAP.coins} {c.resources.coins} · {state.rewards.grossXP}/{REWARD_CAP.xp} {c.xp}</strong></div></div>
     <div className="realm-simulator-controls">
       <label>{c.activity}<select value={activityId} onChange={e => setActivityId(e.target.value)}>{activities.map(item => <option key={item.id} value={item.id}>{c.kinds[item.kind]} · {c.activityNames[item.kind][item.index]}</option>)}</select></label>
-      <button className="realm-primary" onClick={() => onEvent({ id: `sim-event-${state.sequence + 1}`, activityId, action: 'complete' })}>{c.simulate}</button>
-      <button onClick={() => onEvent({ id: `sim-event-${state.sequence + 1}`, activityId, action: 'undo' })}>{c.undo}</button>
+      <button className="realm-primary" onClick={() => onEvent({ id: `sim-event-${crypto.randomUUID()}`, activityId, action: 'complete' })}>{c.simulate}</button>
+      <button onClick={() => onEvent({ id: `sim-event-${crypto.randomUUID()}`, activityId, action: 'undo' })}>{c.undo}</button>
       <button disabled={!last} onClick={() => last && onEvent({ id: last.id, activityId: last.activityId, action: last.action })}>{c.replay}</button>
     </div>
     <div className="realm-simulator-meta"><code>{activityId}</code><span>{claim?.active ? c.active : c.inactive}</span><span>{c.nominal}: <ResourceIcon resource="coins"/> {value.coins} {c.resources.coins} + {value.xp} {c.xp}</span></div>

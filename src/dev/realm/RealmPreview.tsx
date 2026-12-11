@@ -5,7 +5,7 @@ import { LanguageSelector } from '../../components/LanguageSelector';
 import { getInitialLocale } from '../../i18n/locales';
 import { messages } from '../../i18n/messages';
 import botanical from '../../assets/illustrations/botanical-details.webp';
-import { hallUnlock, buildReason, construct, cost, expeditionCost, expeditionReward, explore, exploreReason, hero, initialRealm, MAX_LEVEL, resources, reward, buySupply, supplyAmount, supplyReason, materialBuildings, type Building, type Route, type Stock, type Material } from './model';
+import { hallUnlock, buildReason, construct, cost, expeditionCost, expeditionReward, explore, exploreReason, hero, initialRealm, MAX_LEVEL, resources, reward, buySupply, supplyAmount, supplyReason, materialBuildings, type Building, type Route, type Stock, type Material, type Realm } from './model';
 import { realmCopy, type RealmCopy } from './copy';
 import { RewardSimulator } from './RewardSimulator';
 import { VillageScene } from './VillageScene';
@@ -15,6 +15,9 @@ import { BuildingActivities } from './BuildingActivities';
 import { expansionCopy } from './expansionCopy';
 import { contracts, destinations, researchCatalog, tradeRate } from './catalog';
 import './realm.css';
+import { useRealmStore } from './useRealmStore';
+import { SaveStatus } from './SaveStatus';
+import { persistenceCopy } from './persistenceCopy';
 
 import { HeroPortrait, ResourceIcon } from './ResourceArtwork';
 const materials: Material[] = ['wood', 'stone', 'food', 'iron'];
@@ -24,7 +27,9 @@ function ResourceLine({ stock, copy }: { stock: Stock; copy: RealmCopy }) {
 export function RealmPreview() {
   const [locale, setLocale] = useState(getInitialLocale);
   const [theme, setTheme] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const [state, setState] = useState(initialRealm);
+  const persistence = useRealmStore();
+  const { state, store, status } = persistence;
+  const paused = status !== 'saved';
   const [selected, setSelected] = useState<Building | null>('hall');
   const [route, setRoute] = useState<Route>('gather');
   const [feedback, setFeedback] = useState('');
@@ -44,6 +49,12 @@ export function RealmPreview() {
       detailHeading.current?.scrollIntoView({ block: window.matchMedia('(max-width: 900px)').matches ? 'start' : 'nearest' });
     });
   }
+  async function change(action: (current: Realm) => Realm, message: string | ((next: Realm) => string), reset = false) {
+    setFeedback('');
+    const next = await store.change(action, reset);
+    if (next) setFeedback(typeof message === 'string' ? message : message(next));
+    return next;
+  }
   return <div className="realm-preview" id="page-top" tabIndex={-1}>
     <div className="realm-shell">
       <AppToolbar label={c.menu} navigation={<nav className="section-navigation" aria-label={c.menu}>
@@ -59,11 +70,12 @@ export function RealmPreview() {
           </div>)}</section>
           <p className="realm-note">{c.note}<span aria-hidden="true"> ♥</span><img src={botanical} alt=""/></p>
         </header>
+        <SaveStatus store={store} view={persistence} locale={locale}/>
+        <fieldset className="realm-game-controls" disabled={paused} aria-label={c.realm}>
         <RewardSimulator state={state} copy={c} onEvent={event => {
-          const next = reward(state, event);
-          setState(next); setFeedback(c.outcomes[next === state ? 'duplicate' : next.rewards.history[0].outcome]);
+          void change(current => reward(current, event), next => c.outcomes[state.rewards.history.some(row => row.id === event.id) ? 'duplicate' : next.rewards.history[0].outcome]);
         }}/>
-        <p className="realm-feedback" role="status">{feedback}</p>
+        <p className="realm-feedback" role="status" aria-label={c.simulator}>{feedback}</p>
         <div className="realm-workspace" data-selected={Boolean(selected)}>
           <VillageScene village={village} selected={selected} onSelect={selectBuilding} copy={c} expansion={e}/>
           {selected && <aside className="realm-detail realm-paper" aria-labelledby="realm-detail-heading">
@@ -82,18 +94,18 @@ export function RealmPreview() {
               <ul className="realm-cost">{resources.filter(key => cost(selected, target, village)[key] > 0).map(key => <li key={key}><span><ResourceIcon resource={key}/> {c.resources[key]}</span><strong>{cost(selected, target, village)[key]}</strong><small data-enough={village.stock[key] >= cost(selected, target, village)[key]}>{village.stock[key]} / {cost(selected, target, village)[key]} {village.stock[key] >= cost(selected, target, village)[key] ? '✓' : '−'}</small></li>)}</ul>
             </>}
             {reason !== 'maximum' && <p className="realm-duration">{c.instant}</p>}
-            <button className={`realm-build ${reason === 'maximum' ? 'realm-fully-upgraded' : 'realm-primary'}`} disabled={reason !== 'ready'} aria-describedby="realm-build-reason" onClick={() => { setState(current => construct(current, selected)); setFeedback(c.built); requestAnimationFrame(() => detailHeading.current?.focus({ preventScroll: true })); }}>{reason === 'maximum' ? `${c.fullyUpgraded} — ${c.level} ${MAX_LEVEL}` : village.levels[selected] ? `${c.upgrade} ${target}` : c.construct}</button>
+            <button className={`realm-build ${reason === 'maximum' ? 'realm-fully-upgraded' : 'realm-primary'}`} disabled={reason !== 'ready'} aria-describedby="realm-build-reason" onClick={() => { void change(current => construct(current, selected), c.built); requestAnimationFrame(() => detailHeading.current?.focus({ preventScroll: true })); }}>{reason === 'maximum' ? `${c.fullyUpgraded} — ${c.level} ${MAX_LEVEL}` : village.levels[selected] ? `${c.upgrade} ${target}` : c.construct}</button>
             <p id="realm-build-reason" className="realm-hint">{c.reasons[reason]}</p>
 
           </aside>}
         </div>
-        {selected && ['marketplace', 'academy', 'guild', 'tavern'].includes(selected) && <div className="realm-activities-panel realm-paper"><BuildingActivities building={selected} state={state} copy={c} expansion={e} onAction={action => { setState(action); setFeedback(e.changed); }}/></div>}
+        {selected && ['marketplace', 'academy', 'guild', 'tavern'].includes(selected) && <div className="realm-activities-panel realm-paper"><BuildingActivities building={selected} state={state} copy={c} expansion={e} onAction={action => { void change(action, e.changed); }}/></div>}
         <details className="realm-artwork-note"><summary>{c.artwork}</summary><p>{c.artworkHelp}</p></details>
         <section className="realm-supplies realm-paper" aria-labelledby="realm-supply-heading">
           <h2 id="realm-supply-heading">{c.supplies}</h2><p>{c.suppliesHelp}</p>
           <div className="realm-supply-grid">{materials.map(material => <div key={material}>
             <strong><ResourceIcon resource={material}/> {c.resources[material]}</strong><p>+{supplyAmount(village, material)} <ResourceIcon resource="coins"/> {c.forCoins}</p>
-            <button aria-describedby={`supply-${material}`} disabled={supplyReason(state, material) !== 'ready'} onClick={() => { setState(current => buySupply(current, material)); setFeedback(c.bought); }}>{c.buyResource[material]}</button>
+            <button aria-describedby={`supply-${material}`} disabled={supplyReason(state, material) !== 'ready'} onClick={() => { void change(current => buySupply(current, material), c.bought); }}>{c.buyResource[material]}</button>
             <small id={`supply-${material}`}>{c.reasons[supplyReason(state, material)]}</small>
           </div>)}</div>
         </section>
@@ -107,13 +119,14 @@ export function RealmPreview() {
           <h2 id="realm-explore">{c.explore}</h2><ExplorationArtwork scene="woods" description={c.forestArtwork}/><p>{c.explorationHelp}</p><progress aria-label={c.region} value={village.explored} max={3}/><p id="expedition-reason">{c.reasons[expeditionReason]}</p></div>
           {village.explored < 3 && <div><fieldset><legend>{c.reward}</legend>{(['gather', 'survey'] as Route[]).map(choice => <label className="realm-route" key={choice}><input type="radio" name="route" checked={route === choice} onChange={() => setRoute(choice)}/><span><strong>{c[choice]}</strong><small>{choice === 'gather' ? c.gatherHelp : c.surveyHelp}</small></span></label>)}</fieldset>
             <ResourceLine stock={expeditionReward(village.explored, route)} copy={c}/><h3>{c.price}</h3><ResourceLine stock={expeditionCost(village.explored)} copy={c}/>
-            <button className="realm-primary" aria-describedby="expedition-reason" disabled={expeditionReason !== 'ready'} onClick={() => { setState(current => explore(current, route)); setFeedback(c.departed); }}>{c.depart}</button></div>}
+            <button className="realm-primary" aria-describedby="expedition-reason" disabled={expeditionReason !== 'ready'} onClick={() => { void change(current => explore(current, route), c.departed); }}>{c.depart}</button></div>}
         </section>
         <details className="realm-rules"><summary>{c.rules}</summary><p>{c.rulesText}</p><p>{c.undoPolicy}</p></details>
-        <div className="realm-isolation"><p>{c.isolated}</p><button onClick={() => resetDialog.current?.showModal()}>{c.reset}</button></div>
+        </fieldset>
+        <div className="realm-isolation"><p>{c.isolated}</p><button disabled={paused} onClick={() => resetDialog.current?.showModal()}>{c.reset}</button></div>
       </main>
     </div>
     <AppFooter locale={locale} createdByLabel={messages[locale].footer.createdBy} motto={messages[locale].footer.motto}/>
-    <dialog className="realm-reset" ref={resetDialog} aria-labelledby="realm-reset-heading"><h2 id="realm-reset-heading">{c.resetConfirm}</h2><form method="dialog"><button autoFocus>{c.cancel}</button><button onClick={() => { setState(initialRealm()); setSelected('hall'); setRoute('gather'); setFeedback(c.restored); }}>{c.confirm}</button></form></dialog>
+    <dialog className="realm-reset" ref={resetDialog} aria-labelledby="realm-reset-heading" aria-describedby="realm-reset-description"><h2 id="realm-reset-heading">{c.resetConfirm}</h2><p id="realm-reset-description">{persistenceCopy[locale].reset}</p><form method="dialog"><button autoFocus>{c.cancel}</button><button disabled={paused} onClick={() => { void change(initialRealm, c.restored, true).then(next => { if (next) { setSelected('hall'); setRoute('gather'); } }); }}>{c.confirm}</button></form></dialog>
   </div>;
 }
