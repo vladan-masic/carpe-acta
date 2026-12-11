@@ -170,6 +170,7 @@ export function App() {
           <nav className="section-navigation" aria-label={copy.navigation.label}>
             <a href="#tip-generator"><NavigationIcon destination="start" />{copy.navigation.start}</a>
             <a href="/tasks">{locale === "en" ? "My Tasks" : "Moji zadaci"}</a>
+            <a href="/realm">{locale === "en" ? "The Realm" : "Kraljevstvo"}</a>
             <a href="#tip-library-title" onClick={(event) => {
               event.preventDefault();
               openLibrarySearch();

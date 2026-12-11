@@ -42,7 +42,7 @@ export function TasksPage() {
  const key=owner??'guest';
  let store=stores.current.get(key);
  if(!store && !auth.loading && (!owner || auth.client)) { store=new TaskStore(owner,owner && auth.client?accountAdapter(auth.client,owner):guestAdapter()); stores.current.set(key,store); }
- const toolbar=<AppToolbar label={taskCopy[locale].menu} navigation={<nav className="section-navigation" aria-label={taskCopy[locale].menu}><a href="/">⌂ {taskCopy[locale].home}</a><a href="/tasks" aria-current="page">☷ {taskCopy[locale].title}</a></nav>}><ThemeSelector locale={locale}/><LanguageSelector ariaLabel={taskCopy[locale].language} locale={locale} onSelectLocale={setLocale}/><AuthPanel locale={locale} auth={auth}/></AppToolbar>;
+ const toolbar=<AppToolbar label={taskCopy[locale].menu} navigation={<nav className="section-navigation" aria-label={taskCopy[locale].menu}><a href="/">⌂ {taskCopy[locale].home}</a><a href="/tasks" aria-current="page">☷ {taskCopy[locale].title}</a><a href="/realm">{locale === "en" ? "The Realm" : "Kraljevstvo"}</a></nav>}><ThemeSelector locale={locale}/><LanguageSelector ariaLabel={taskCopy[locale].language} locale={locale} onSelectLocale={setLocale}/><AuthPanel locale={locale} auth={auth}/></AppToolbar>;
  useEffect(()=>{
    const guard=(event:BeforeUnloadEvent)=>{if([...stores.current.values()].some(s=>s.getSnapshot().dirty)){event.preventDefault();event.returnValue='';}};
    window.addEventListener('beforeunload',guard);return()=>window.removeEventListener('beforeunload',guard);

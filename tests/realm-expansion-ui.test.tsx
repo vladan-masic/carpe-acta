@@ -2,12 +2,12 @@
 import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { BuildingActivities } from '../src/dev/realm/BuildingActivities';
-import { VillageScene } from '../src/dev/realm/VillageScene';
-import { realmCopy } from '../src/dev/realm/copy';
-import { expansionCopy } from '../src/dev/realm/expansionCopy';
-import { buildings, initialRealm, type Building } from '../src/dev/realm/model';
-import { destinations } from '../src/dev/realm/catalog';
+import { BuildingActivities } from '../src/realm/BuildingActivities';
+import { VillageScene } from '../src/realm/VillageScene';
+import { realmCopy } from '../src/realm/copy';
+import { expansionCopy } from '../src/realm/expansionCopy';
+import { buildings, initialRealm, type Building } from '../src/realm/model';
+import { destinations } from '../src/realm/catalog';
 afterEach(cleanup);
 function Harness({ building, locale }: { building: Building; locale: 'en' | 'sr-Latn' }) {
   const [state, setState] = useState(() => {

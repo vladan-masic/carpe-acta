@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildings, buySupply, completeContract, construct, explore, initialRealm, research, reward, trade, visitDestination, type Realm } from '../src/dev/realm/model';
-import { activities } from '../src/dev/realm/rewards';
-import { contracts, destinations, researchCatalog } from '../src/dev/realm/catalog';
-import { parseRealm, REALM_KEY, RealmStorage, type RealmEnvelope } from '../src/dev/realm/persistence';
-import { RealmStore } from '../src/dev/realm/realmStore';
-import { buildingArtwork } from '../src/dev/realm/artwork';
+import { buildings, buySupply, completeContract, construct, explore, initialRealm, research, reward, trade, visitDestination, type Realm } from '../src/realm/model';
+import { activities } from '../src/realm/rewards';
+import { contracts, destinations, researchCatalog } from '../src/realm/catalog';
+import { parseRealm, REALM_KEY, RealmStorage, type RealmEnvelope } from '../src/realm/persistence';
+import { RealmStore } from '../src/realm/realmStore';
+import { buildingArtwork } from '../src/realm/artwork';
 
 export function lockQueue() {
   let tail = Promise.resolve();

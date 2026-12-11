@@ -1,4 +1,4 @@
-/** Prototype-only activity fixtures. Never imports actual tasks, tips, or accounts. */
+/** Fictional simulation activities. Never imports actual tasks, tips, or accounts. */
 export type ActivityKind = 'task' | 'tip' | 'milestone';
 export type Activity = { id: string; kind: ActivityKind; index: number };
 export const activities: Activity[] = [

@@ -1,9 +1,9 @@
 import { simulateRealm } from './helpers/realmSimulation';
 import { describe, expect, it } from 'vitest';
-import { contracts, destinations, researchCatalog, stock, tradeMaterials, tradeRate } from '../src/dev/realm/catalog';
-import { buildings, buildReason, buySupply, completeContract, construct, contractReason, cost, destinationCost, destinationReason, explore, hallUnlock, initialRealm, research, researchReason, resources, reward, supplyAmount, supplyReason, trade, tradeQuote, visitDestination, type Material, type Stock } from '../src/dev/realm/model';
-import { activities, REWARD_CAP } from '../src/dev/realm/rewards';
-import { placements } from '../src/dev/realm/placement';
+import { contracts, destinations, researchCatalog, stock, tradeMaterials, tradeRate } from '../src/realm/catalog';
+import { buildings, buildReason, buySupply, completeContract, construct, contractReason, cost, destinationCost, destinationReason, explore, hallUnlock, initialRealm, research, researchReason, resources, reward, supplyAmount, supplyReason, trade, tradeQuote, visitDestination, type Material, type Stock } from '../src/realm/model';
+import { activities, REWARD_CAP } from '../src/realm/rewards';
+import { placements } from '../src/realm/placement';
 function unlocked() {
   const state = initialRealm();
   buildings.forEach(id => { state.village.levels[id] = 5; });

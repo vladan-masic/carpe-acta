@@ -20,16 +20,16 @@ import "./styles/handwritten-botanical.css";
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
 
-// Only DEV preview branches and their assets are removed from production builds.
+// Public pages are lazy-loaded; the remaining development previews stay excluded.
 if (window.location.pathname.replace(/\/$/, "") === "/tasks") {
   document.documentElement.dataset.design = "notebook";
   import("./tasks/TasksPage").then(({ TasksPage }) => {
     root.render(<StrictMode><TasksPage /></StrictMode>);
   });
-} else if (import.meta.env.DEV && window.location.pathname === "/__realm-preview") {
+} else if (window.location.pathname.replace(/\/$/, "") === "/realm" || (import.meta.env.DEV && window.location.pathname === "/__realm-preview")) {
   document.documentElement.dataset.design = "notebook";
-  import("./dev/realm/RealmPreview").then(({ RealmPreview }) => {
-    root.render(<StrictMode><RealmPreview /></StrictMode>);
+  import("./realm/RealmPage").then(({ RealmPage }) => {
+    root.render(<StrictMode><RealmPage /></StrictMode>);
   });
 } else if (import.meta.env.DEV && window.location.pathname === "/__tasks-kanban-preview") {
   document.documentElement.dataset.design = "notebook";

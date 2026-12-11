@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { VillageScene } from '../src/dev/realm/VillageScene';
-import { buildings, construct, initialRealm } from '../src/dev/realm/model';
-import { placements, terrainManifest } from '../src/dev/realm/placement';
-import { buildingArtwork, sceneArtwork } from '../src/dev/realm/artwork';
-import { realmCopy } from '../src/dev/realm/copy';
-import { expansionCopy } from '../src/dev/realm/expansionCopy';
+import { VillageScene } from '../src/realm/VillageScene';
+import { buildings, construct, initialRealm } from '../src/realm/model';
+import { placements, terrainManifest } from '../src/realm/placement';
+import { buildingArtwork, sceneArtwork } from '../src/realm/artwork';
+import { realmCopy } from '../src/realm/copy';
+import { expansionCopy } from '../src/realm/expansionCopy';
 import approved from '../docs/design/realm-stage4a/revised/proposal.json';
 
 afterEach(cleanup);
