@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppToolbar } from '../../components/AppToolbar';
-import { AppFooter } from '../../components/AppFooter';
-import { LanguageSelector } from '../../components/LanguageSelector';
-import { getInitialLocale } from '../../i18n/locales';
-import { messages } from '../../i18n/messages';
-import botanical from '../../assets/illustrations/botanical-details.webp';
+import { AppToolbar } from '../components/AppToolbar';
+import { AppFooter } from '../components/AppFooter';
+import { LanguageSelector } from '../components/LanguageSelector';
+import { getInitialLocale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+import botanical from '../assets/illustrations/botanical-details.webp';
 import { hallUnlock, buildReason, construct, cost, expeditionCost, expeditionReward, explore, exploreReason, hero, initialRealm, MAX_LEVEL, resources, reward, buySupply, supplyAmount, supplyReason, materialBuildings, type Building, type Route, type Stock, type Material, type Realm } from './model';
 import { realmCopy, type RealmCopy } from './copy';
 import { RewardSimulator } from './RewardSimulator';
@@ -24,7 +24,7 @@ const materials: Material[] = ['wood', 'stone', 'food', 'iron'];
 function ResourceLine({ stock, copy }: { stock: Stock; copy: RealmCopy }) {
   return <ul className="realm-resource-line">{resources.filter(key => stock[key] > 0).map(key => <li key={key}><ResourceIcon resource={key}/> {stock[key]} {copy.resources[key]}</li>)}</ul>;
 }
-export function RealmPreview() {
+export function RealmPage() {
   const [locale, setLocale] = useState(getInitialLocale);
   const [theme, setTheme] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   const persistence = useRealmStore();
@@ -58,7 +58,7 @@ export function RealmPreview() {
   return <div className="realm-preview" id="page-top" tabIndex={-1}>
     <div className="realm-shell">
       <AppToolbar label={c.menu} navigation={<nav className="section-navigation" aria-label={c.menu}>
-        <a href="/">{c.home}</a><a href="/__tasks-kanban-preview">{c.tasks}</a><a href="/__realm-preview" aria-current="page">{c.realm}</a>
+        <a href="/">{c.home}</a><a href="/tasks">{c.tasks}</a><a href="/realm" aria-current="page">{c.realm}</a>
       </nav>}>
         <label className="realm-theme">{c.theme}<select value={theme} onChange={e => setTheme(e.target.value)}><option value="light">{c.light}</option><option value="dark">{c.dark}</option></select></label>
         <LanguageSelector ariaLabel={c.language} locale={locale} onSelectLocale={setLocale}/>

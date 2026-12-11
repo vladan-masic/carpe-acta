@@ -2,12 +2,12 @@
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
-import { BuildingActivities } from '../src/dev/realm/BuildingActivities';
-import { RealmPreview } from '../src/dev/realm/RealmPreview';
-import { initialRealm, type Realm } from '../src/dev/realm/model';
-import { destinations } from '../src/dev/realm/catalog';
-import { realmCopy } from '../src/dev/realm/copy';
-import { expansionCopy } from '../src/dev/realm/expansionCopy';
+import { BuildingActivities } from '../src/realm/BuildingActivities';
+import { RealmPage } from '../src/realm/RealmPage';
+import { initialRealm, type Realm } from '../src/realm/model';
+import { destinations } from '../src/realm/catalog';
+import { realmCopy } from '../src/realm/copy';
+import { expansionCopy } from '../src/realm/expansionCopy';
 afterEach(() => { cleanup(); localStorage.clear(); });
 function Guild({ initial, locale }: { initial: Realm; locale: 'en' | 'sr-Latn' }) {
  const [state, setState] = useState(initial);
@@ -35,7 +35,7 @@ it.each(['en','sr-Latn'] as const)('keeps illustrated destination requirements a
  expect(next.village.destinations).toEqual(destinations.map(d=>d.id));expect(next.village.explored).toBe(3);expect(next.xp).toBe(200);expect(next.village.stock.coins).toBe(10);
 });
 it.each(['en','sr-Latn'] as const)('describes the existing forest illustration in %s', locale => {
- localStorage.setItem('carpe-acta-locale',locale);render(<RealmPreview/>);
+ localStorage.setItem('carpe-acta-locale',locale);render(<RealmPage/>);
  expect(screen.getByAltText(realmCopy[locale].forestArtwork).getAttribute('width')).toBe('800');
  expect((screen.getByRole('button',{name:realmCopy[locale].depart}) as HTMLButtonElement).disabled).toBe(true);
 });

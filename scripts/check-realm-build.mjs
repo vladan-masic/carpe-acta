@@ -1,41 +1,35 @@
 import { readFile, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-const files = await readdir(new URL('../dist/assets/', import.meta.url));
-const output = (await Promise.all(files.filter(name => /\.(js|css)$/.test(name)).map(name => readFile(new URL(`../dist/assets/${name}`, import.meta.url), 'utf8')))).join('\n');
-for (const marker of ['carpe-acta.dev.realm.v1', 'carpe-acta.realm-recovery', 'Local village save', 'Lokalno čuvanje sela', '/__realm-preview', 'sample-task-', 'realm-scene-plan', 'realm-building-activities', 'Careful foundations', 'Quiet meadow', 'The bridgewright', 'Pažljivi temelji', 'Planinski prevoj']) {
-  assert.ok(!output.includes(marker), `Realm content leaked into production: ${marker}`);
+const dist = new URL('../dist/assets/', import.meta.url);
+const names = await readdir(dist);
+const scripts = await Promise.all(names.filter(n => n.endsWith('.js')).map(async name => ({ name, text: await readFile(new URL(name, dist), 'utf8') })));
+const output = scripts.map(s => s.text).join('\n');
+const realm = scripts.find(s => /^RealmPage-/.test(s.name));
+assert.ok(realm, 'Lazy public Realm page missing');
+for (const marker of ['/realm', 'carpe-acta.dev.realm.v1', 'carpe-acta.realm-recovery', 'Fictional reward simulator', 'Simulator izmišljenih nagrada', 'sample-task-']) {
+  assert.ok(output.includes(marker), `Public Realm content missing: ${marker}`);
 }
-assert.ok(!files.some(name => /Realm|VillageScene|BuildingActivities|expansionCopy/.test(name)), 'Realm chunk emitted');
-console.log('Ten-building Realm code, styles, sample rewards and bilingual catalogs excluded from production.');
-
-// A DEV-only chunk must not leak its imported illustrations into dist either.
+for (const marker of ['/__realm-preview', '/__tasks-preview', '/__tasks-kanban-preview', 'Visit Japan in spring', 'Build my portfolio website']) {
+  assert.ok(!output.includes(marker), `Development preview leaked: ${marker}`);
+}
+const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+assert.ok(!html.includes(realm.name), 'Realm must not be eagerly preloaded on the homepage');
+const entry = scripts.find(s => /^index-/.test(s.name));
+assert.ok(entry && !entry.text.includes('carpe-acta.dev.realm.v1'), 'Realm storage bundled into homepage');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const approvedDir = new URL('../docs/design/realm-stage4b3/assets/', import.meta.url);
-const art = await readdir(approvedDir);
-const approvedHashes = new Set(await Promise.all(art.filter(name => name.endsWith('.png')).map(async name => hash(await readFile(new URL(name, approvedDir))))));
-approvedHashes.add(hash(await readFile(new URL('../docs/design/realm-stage4a/clean-v1/clean-terrain.png', import.meta.url))));
-for (const file of files) assert.ok(!approvedHashes.has(hash(await readFile(new URL(`../dist/assets/${file}`, import.meta.url)))), `Realm artwork leaked into production: ${file}`);
-assert.ok(!output.includes('clean-terrain') && !output.includes('realm-stage4b3'), 'Realm artwork reference leaked');
-console.log('Approved terrain and all ten RGBA sprites excluded from production.');
-
-for (const stage of ['realm-stage5a', 'realm-stage5b', 'realm-stage5c', 'realm-stage5d']) {
-  const tierDir = new URL(`../docs/design/${stage}/assets/`, import.meta.url);
-  const tierHashes = new Set(await Promise.all((await readdir(tierDir)).filter(name => name.endsWith('.png')).map(async name => hash(await readFile(new URL(name, tierDir))))));
-  for (const file of files) assert.ok(!tierHashes.has(hash(await readFile(new URL(`../dist/assets/${file}`, import.meta.url)))), `Building tier leaked: ${file}`);
-  assert.ok(!output.includes(stage), `Building tier reference leaked: ${stage}`);
+const emittedHashes = new Set(await Promise.all(names.map(async name => hash(await readFile(new URL(name, dist))))));
+let count = 0;
+for (const file of ['artwork.tsx', 'ResourceArtwork.tsx', 'ExplorationArtwork.tsx']) {
+  const sourceURL = new URL(`../src/realm/${file}`, import.meta.url);
+  const source = await readFile(sourceURL, 'utf8');
+  for (const [, path] of source.matchAll(/from '([^']+\.(?:png|webp))'/g)) {
+    assert.ok(emittedHashes.has(hash(await readFile(new URL(path, sourceURL)))), `Realm illustration missing: ${path}`);
+    count++;
+  }
 }
-for (const name of ['hall-early', 'hall-developed', 'farm-early', 'farm-developed', 'sawmill-early', 'sawmill-developed', 'workshop-early', 'workshop-developed', 'marketplace-early', 'marketplace-developed', 'guild-early', 'guild-developed', 'academy-early', 'academy-developed', 'mine-early', 'mine-developed', 'quarry-early', 'quarry-developed', 'tavern-early', 'tavern-developed']) assert.ok(!output.includes(name), `Building tier reference leaked: ${name}`);
-console.log('All ten building visual tier sets excluded from production.');
-
-const supportingDir = new URL('../docs/design/realm-stage6a/assets/', import.meta.url);
-const supportingHashes = new Set(await Promise.all((await readdir(supportingDir)).map(async name => hash(await readFile(new URL(name, supportingDir))))));
-for (const file of files) assert.ok(!supportingHashes.has(hash(await readFile(new URL(`../dist/assets/${file}`, import.meta.url)))), `Realm supporting artwork leaked: ${file}`);
-for (const marker of ['realm-stage6a', 'realm-resource-icon', 'realm-hero-portrait', 'ResourceArtwork']) assert.ok(!output.includes(marker), `Realm supporting artwork reference leaked: ${marker}`);
-console.log('Five resource illustrations and Wayfinder portrait excluded from production.');
-
-const explorationDir = new URL('../docs/design/realm-stage6b/assets/', import.meta.url);
-const explorationHashes = new Set(await Promise.all((await readdir(explorationDir)).map(async name => hash(await readFile(new URL(name, explorationDir))))));
-for (const file of files) assert.ok(!explorationHashes.has(hash(await readFile(new URL(`../dist/assets/${file}`, import.meta.url)))), `Exploration artwork leaked: ${file}`);
-for (const marker of ['realm-stage6b', 'realm-exploration-art', 'ExplorationArtwork']) assert.ok(!output.includes(marker), `Exploration artwork reference leaked: ${marker}`);
-console.log('All six exploration landscapes excluded from production.');
+const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+for (const path of ['/realm', '/realm/']) assert.ok(config.rewrites.some(r => r.source === path && r.destination === '/index.html'), `Missing Vercel rewrite: ${path}`);
+const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
+for (const path of ['/realm', '/realm/']) assert.ok(redirects.includes(`${path} /index.html 200`), `Missing Netlify rewrite: ${path}`);
+console.log(`Public Realm lazy page, persistent simulation, bilingual labels, ${count} artwork files and direct route rewrites verified; development previews excluded.`);

@@ -2,14 +2,14 @@
 import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { RealmPreview } from '../src/dev/realm/RealmPreview';
-import * as model from '../src/dev/realm/model';
+import { RealmPage } from '../src/realm/RealmPage';
+import * as model from '../src/realm/model';
 import * as locales from '../src/i18n/locales';
-import { realmCopy } from '../src/dev/realm/copy';
-import { expansionCopy } from '../src/dev/realm/expansionCopy';
+import { realmCopy } from '../src/realm/copy';
+import { expansionCopy } from '../src/realm/expansionCopy';
 // These intentionally rich/impossible fixtures exercise presentation and all upgrade
 // controls. Persistence validation is covered separately with valid stored snapshots.
-vi.mock('../src/dev/realm/useRealmStore', () => ({ useRealmStore: () => {
+vi.mock('../src/realm/useRealmStore', () => ({ useRealmStore: () => {
   const [state, setState] = useState(model.initialRealm);
   return { state, status: 'saved', store: { change: async (action: (s: model.Realm) => model.Realm) => { const next = action(state); setState(next); return next; } } };
 } }));
@@ -28,7 +28,7 @@ for (const locale of ['en', 'sr-Latn'] as const) for (const theme of ['light', '
       fixture.village.levels[building] = level;
       fixture.village.stock = { coins: 10000, wood: 10000, stone: 10000, food: 10000, iron: 10000 };
       vi.spyOn(model, 'initialRealm').mockReturnValue(fixture);
-      const view = render(<RealmPreview/>);
+      const view = render(<RealmPage/>);
       fireEvent.change(screen.getByRole('combobox', { name: expansionCopy[locale].selector }), { target: { value: building } });
       const detail = screen.getByRole('complementary', { name: c.buildings[building] });
       expect(document.documentElement.dataset.theme).toBe(theme);

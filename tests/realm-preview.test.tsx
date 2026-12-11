@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { RealmPreview } from '../src/dev/realm/RealmPreview';
-import { buildings, buildReason, construct, cost, buySupply, supplyAmount, supplyReason, explore, exploreReason, hero, initialRealm, resources, reward, type Realm } from '../src/dev/realm/model';
-import { activities, REWARD_CAP, rewardValues } from '../src/dev/realm/rewards';
+import { RealmPage } from '../src/realm/RealmPage';
+import { buildings, buildReason, construct, cost, buySupply, supplyAmount, supplyReason, explore, exploreReason, hero, initialRealm, resources, reward, type Realm } from '../src/realm/model';
+import { activities, REWARD_CAP, rewardValues } from '../src/realm/rewards';
 
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const complete = (state: Realm, activityId = 'sample-task-1') => reward(state, { id: `test-${state.sequence + 1}`, activityId, action: 'complete' });
@@ -131,13 +131,13 @@ it('runs the UI simulator, selection, duplicate/reopen, purchases, localization 
   HTMLElement.prototype.scrollIntoView = vi.fn();
   Object.defineProperty(navigator, 'locks', { configurable: true, value: { request: async (_name: string, work: () => unknown) => work() } });
   const write = vi.spyOn(Storage.prototype, 'setItem'), fetch = vi.spyOn(globalThis, 'fetch');
-  render(<RealmPreview/>);
+  render(<RealmPage/>);
   await waitFor(() => expect(screen.getByRole('status', { name: 'Local village save' }).textContent).toContain('Saved locally'));
   expect(screen.queryByRole('button', { name: /Advance 1 hour/ })).toBeNull();
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Complete', exact: true })); });
-  expect(screen.getByRole('status', { name: 'Development-only reward simulator' }).textContent).toBe('Reward awarded');
+  expect(screen.getByRole('status', { name: 'Fictional reward simulator' }).textContent).toBe('Reward awarded');
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Replay last event' })); });
-  expect(screen.getByRole('status', { name: 'Development-only reward simulator' }).textContent).toBe('Duplicate ignored');
+  expect(screen.getByRole('status', { name: 'Fictional reward simulator' }).textContent).toBe('Duplicate ignored');
   const plot = screen.getByRole('button', { name: 'Quarry, Available plot' });
   // Native buttons support keyboard activation; focus moves into the selected details.
   plot.focus(); await act(async () => fireEvent.click(plot));
@@ -148,7 +148,7 @@ it('runs the UI simulator, selection, duplicate/reopen, purchases, localization 
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Undo / reopen' })); });
   expect(screen.getByText('Coin adjustment: 8')).toBeTruthy();
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Complete', exact: true })); });
-  expect(screen.getByRole('status', { name: 'Development-only reward simulator' }).textContent).toBe('Original reward restored');
+  expect(screen.getByRole('status', { name: 'Fictional reward simulator' }).textContent).toBe('Original reward restored');
   fireEvent.change(screen.getByRole('combobox', { name: 'Theme' }), { target: { value: 'dark' } });
   expect(document.documentElement.dataset.theme).toBe('dark');
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Language: English' })); });

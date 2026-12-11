@@ -2,6 +2,7 @@ import { contracts, destinations, researchCatalog } from './catalog';
 import { buildings, initialRealm, MAX_LEVEL, resources, type Realm } from './model';
 import { activities, applyReward, initialLedger, REWARD_CAP } from './rewards';
 
+// Keep the established key so existing saves at the same origin remain compatible.
 export const REALM_KEY = 'carpe-acta.dev.realm.v1';
 export type RealmEnvelope = { version: 1; revision: number; mutationId: string; state: Realm };
 export type RecoveryReason = 'invalid' | 'unsupported' | 'storage' | 'locking' | 'missing' | 'conflict';

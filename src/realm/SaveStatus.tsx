@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Locale } from '../../i18n/locales';
+import type { Locale } from '../i18n/locales';
 import { persistenceCopy } from './persistenceCopy';
 import type { RealmStore, RealmView } from './realmStore';
 export function SaveStatus({ store, view, locale }: { store: RealmStore; view: RealmView; locale: Locale }) {

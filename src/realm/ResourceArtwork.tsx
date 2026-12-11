@@ -1,9 +1,9 @@
-import wood from '../../../docs/design/realm-stage6a/assets/wood.webp';
-import stone from '../../../docs/design/realm-stage6a/assets/stone.webp';
-import food from '../../../docs/design/realm-stage6a/assets/food.webp';
-import coins from '../../../docs/design/realm-stage6a/assets/coins.webp';
-import iron from '../../../docs/design/realm-stage6a/assets/iron.webp';
-import wayfinder from '../../../docs/design/realm-stage6a/assets/wayfinder.webp';
+import wood from '../../docs/design/realm-stage6a/assets/wood.webp';
+import stone from '../../docs/design/realm-stage6a/assets/stone.webp';
+import food from '../../docs/design/realm-stage6a/assets/food.webp';
+import coins from '../../docs/design/realm-stage6a/assets/coins.webp';
+import iron from '../../docs/design/realm-stage6a/assets/iron.webp';
+import wayfinder from '../../docs/design/realm-stage6a/assets/wayfinder.webp';
 import type { Stock } from './model';
 
 export const resourceArtwork = { wood, stone, food, coins, iron };

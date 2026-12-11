@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { RealmPreview } from '../src/dev/realm/RealmPreview';
-import { realmCopy } from '../src/dev/realm/copy';
-import { resources } from '../src/dev/realm/model';
-import { resourceArtwork } from '../src/dev/realm/ResourceArtwork';
+import { RealmPage } from '../src/realm/RealmPage';
+import { realmCopy } from '../src/realm/copy';
+import { resources } from '../src/realm/model';
+import { resourceArtwork } from '../src/realm/ResourceArtwork';
 
 afterEach(() => { cleanup(); localStorage.clear(); });
 it.each(['en', 'sr-Latn'] as const)('retains localized resource and hero information alongside decorative artwork in %s', locale => {
   localStorage.setItem('carpe-acta-locale', locale);
-  const { container } = render(<RealmPreview/>);
+  const { container } = render(<RealmPage/>);
   const c = realmCopy[locale];
   for (const key of resources) {
     const balance = container.querySelector(`.realm-balance.realm-${key}`)!;

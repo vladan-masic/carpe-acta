@@ -1,6 +1,6 @@
-import { contracts, destinations, researchCatalog } from '../../src/dev/realm/catalog';
-import { buildings, buildReason, buySupply, completeContract, construct, cost, destinationCost, expeditionCost, explore, hallUnlock, initialRealm, research, reward, supplyReason, visitDestination, type Building, type Material, type Stock } from '../../src/dev/realm/model';
-import { activities, REWARD_CAP } from '../../src/dev/realm/rewards';
+import { contracts, destinations, researchCatalog } from '../../src/realm/catalog';
+import { buildings, buildReason, buySupply, completeContract, construct, cost, destinationCost, expeditionCost, explore, hallUnlock, initialRealm, research, reward, supplyReason, visitDestination, type Building, type Material, type Stock } from '../../src/realm/model';
+import { activities, REWARD_CAP } from '../../src/realm/rewards';
 /** Executable balance evidence. No production imports, persistence or stock injection. */
 export function simulateRealm(earlyResearch: boolean) {
   let state = initialRealm(), purchases = 0, constructions = 0;
