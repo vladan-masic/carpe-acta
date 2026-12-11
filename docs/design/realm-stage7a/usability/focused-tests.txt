@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /home/vladan/Documents/Web development projects/carpe-acta
+
+
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+   Start at  15:44:44
+   Duration  2.32s (transform 254ms, setup 0ms, import 395ms, tests 1.52s, environment 495ms)

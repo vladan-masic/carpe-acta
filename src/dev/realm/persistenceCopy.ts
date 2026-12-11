@@ -1,0 +1,28 @@
+export const persistenceCopy = {
+  en: {
+    label: 'Local village save', saved: 'Saved locally', saving: 'Saving…', failed: 'Save failed', newer: 'Newer village state detected', recovery: 'Recovery required',
+    options: 'Save options',
+    help: 'This fictional village is saved only in this browser, on this site address.',
+    storage: 'Browser storage could not be read or written. Your action has not been confirmed. Export a recovery copy, then retry. Loading the saved village discards any unsaved action.',
+    locking: 'Safe coordination between tabs is unavailable. Changes are paused. Export your village or reopen in a browser with Web Locks.',
+    invalid: 'Saved village data is damaged or invalid and has been preserved unchanged. This preview cannot load it or safely save gameplay changes. Export a recovery copy for manual repair before using this village again.',
+    unsupported: 'This saved village uses a version this preview cannot read. The original data is preserved unchanged; gameplay changes cannot safely be saved. Export a recovery copy, then use a compatible version of the preview with this browser profile and site address.',
+    missing: 'Saved progress was removed outside this page. Changes are paused to avoid resurrecting old progress. Export a recovery copy before reopening the preview.',
+    conflict: 'Another tab changed the saved village. Changes are paused. Export any unsaved action before loading the saved village, which discards that action.',
+    retry: 'Retry save', reload: 'Load saved village', export: 'Export recovery copy', exportFailed: 'Download unavailable. Copy the recovery data below.', recoveryData: 'Recovery data',
+    reset: 'Reset the saved local simulation? This replaces its buildings, resources, reward history and activities with a new village in every tab. Export a recovery copy first if you want to keep this progress.',
+  },
+  'sr-Latn': {
+    label: 'Lokalno čuvanje sela', saved: 'Sačuvano lokalno', saving: 'Čuvanje…', failed: 'Čuvanje nije uspelo', newer: 'Otkriveno je novije stanje sela', recovery: 'Potreban je oporavak',
+    options: 'Opcije čuvanja',
+    help: 'Ovo izmišljeno selo čuva se samo u ovom pregledaču, na ovoj adresi sajta.',
+    storage: 'Nije moguće čitati ili upisati podatke u pregledaču. Radnja nije potvrđena. Izvezi kopiju za oporavak, pa pokušaj ponovo. Učitavanje sačuvanog sela odbacuje nesačuvanu radnju.',
+    locking: 'Bezbedno usklađivanje kartica nije dostupno. Izmene su zaustavljene. Izvezi selo ili ga otvori u pregledaču koji podržava Web Locks.',
+    invalid: 'Sačuvani podaci sela su oštećeni ili neispravni i sačuvani su bez izmena. Ovaj pregled ne može da ih učita niti da bezbedno sačuva izmene u igri. Izvezi kopiju za ručni oporavak pre ponovnog korišćenja ovog sela.',
+    unsupported: 'Sačuvano selo koristi verziju koju ovaj pregled ne može da pročita. Izvorni podaci su sačuvani bez izmena; izmene u igri ne mogu bezbedno da se sačuvaju. Izvezi kopiju za oporavak, pa koristi kompatibilnu verziju pregleda u ovom profilu pregledača i na istoj adresi sajta.',
+    missing: 'Sačuvani napredak je uklonjen izvan ove stranice. Izmene su zaustavljene da se stari napredak ne bi vratio. Izvezi kopiju za oporavak pre ponovnog otvaranja pregleda.',
+    conflict: 'Druga kartica je izmenila sačuvano selo. Izmene su zaustavljene. Izvezi nesačuvanu radnju pre učitavanja sačuvanog sela, jer je učitavanje odbacuje.',
+    retry: 'Ponovi čuvanje', reload: 'Učitaj sačuvano selo', export: 'Izvezi kopiju za oporavak', exportFailed: 'Preuzimanje nije dostupno. Kopiraj podatke za oporavak ispod.', recoveryData: 'Podaci za oporavak',
+    reset: 'Resetovati sačuvanu lokalnu simulaciju? Građevine, resursi, istorija nagrada i aktivnosti biće zamenjeni novim selom u svim karticama. Prvo izvezi kopiju za oporavak ako želiš da zadržiš ovaj napredak.',
+  },
+};
