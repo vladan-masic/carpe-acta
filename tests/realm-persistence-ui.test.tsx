@@ -2,6 +2,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { RealmPage } from '../src/realm/RealmPage';
+// Existing presentation/persistence cases exercise the browser-local guest scope.
+vi.mock('../src/auth/client', () => ({ getSupabaseClient: () => null }));
 import { REALM_KEY, parseRealm } from '../src/realm/persistence';
 import { initialRealm, reward } from '../src/realm/model';
 import { persistenceCopy } from '../src/realm/persistenceCopy';
