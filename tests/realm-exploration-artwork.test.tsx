@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
 import { BuildingActivities } from '../src/realm/BuildingActivities';
 import { RealmPage } from '../src/realm/RealmPage';
+// Existing presentation/persistence cases exercise the browser-local guest scope.
+vi.mock('../src/auth/client', () => ({ getSupabaseClient: () => null }));
 import { initialRealm, type Realm } from '../src/realm/model';
 import { destinations } from '../src/realm/catalog';
 import { realmCopy } from '../src/realm/copy';

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { RealmPage } from '../src/realm/RealmPage';
+// Existing presentation/persistence cases exercise the browser-local guest scope.
+vi.mock('../src/auth/client', () => ({ getSupabaseClient: () => null }));
 import * as model from '../src/realm/model';
 import * as locales from '../src/i18n/locales';
 import { realmCopy } from '../src/realm/copy';

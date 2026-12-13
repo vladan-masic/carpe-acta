@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppToolbar } from '../components/AppToolbar';
 import { AppFooter } from '../components/AppFooter';
 import { LanguageSelector } from '../components/LanguageSelector';
@@ -16,6 +16,12 @@ import { expansionCopy } from './expansionCopy';
 import { contracts, destinations, researchCatalog, tradeRate } from './catalog';
 import './realm.css';
 import { useRealmStore } from './useRealmStore';
+import { useAuth } from '../hooks/useAuth';
+import { AuthPanel } from '../components/AuthPanel';
+import { authMessages } from '../i18n/auth';
+import { useAccountRealmStore } from './useAccountRealmStore';
+import { AccountSaveStatus } from './AccountSaveStatus';
+import { accountCopy } from './accountCopy';
 import { SaveStatus } from './SaveStatus';
 import { persistenceCopy } from './persistenceCopy';
 
@@ -24,18 +30,38 @@ const materials: Material[] = ['wood', 'stone', 'food', 'iron'];
 function ResourceLine({ stock, copy }: { stock: Stock; copy: RealmCopy }) {
   return <ul className="realm-resource-line">{resources.filter(key => stock[key] > 0).map(key => <li key={key}><ResourceIcon resource={key}/> {stock[key]} {copy.resources[key]}</li>)}</ul>;
 }
+type Auth = ReturnType<typeof useAuth>;
 export function RealmPage() {
+  const auth = useAuth();
   const [locale, setLocale] = useState(getInitialLocale);
   const [theme, setTheme] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (auth.loading) return <div className="realm-preview"><p role="status">{authMessages[locale].loading}</p></div>;
+  const props = { auth, locale, setLocale, theme, setTheme };
+  return auth.session && auth.client
+    ? <AccountRealm key={auth.session.user.id} {...props}/>
+    : <GuestRealm key="guest" {...props}/>;
+}
+type ScreenProps = { theme: string; setTheme: (theme: string) => void; auth: Auth; locale: ReturnType<typeof getInitialLocale>; setLocale: (locale: ReturnType<typeof getInitialLocale>) => void };
+function GuestRealm(props: ScreenProps) {
   const persistence = useRealmStore();
-  const { state, store, status } = persistence;
-  const paused = status !== 'saved';
+  return <RealmScreen {...props} state={persistence.state} store={persistence.store} paused={persistence.status !== 'saved'}
+    saveStatus={<SaveStatus store={persistence.store} view={persistence} locale={props.locale}/>}/>;
+}
+function AccountRealm(props: ScreenProps) {
+  const persistence = useAccountRealmStore(props.auth.client!, props.auth.session!.user.id);
+  return <RealmScreen {...props} state={persistence.state} store={persistence.store} paused={persistence.status !== 'cloud'}
+    saveStatus={<AccountSaveStatus store={persistence.store} view={persistence} locale={props.locale}/>}/>;
+}
+function RealmScreen({ auth, locale, setLocale, theme, setTheme, state, store, paused, saveStatus }: ScreenProps & {
+  state: Realm; store: { change: (action: (state: Realm) => Realm, reset?: boolean) => Promise<Realm | null> }; paused: boolean; saveStatus: ReactNode;
+}) {
   const [selected, setSelected] = useState<Building | null>('hall');
   const [route, setRoute] = useState<Route>('gather');
   const [feedback, setFeedback] = useState('');
   const resetDialog = useRef<HTMLDialogElement>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
-  const c = realmCopy[locale], e = expansionCopy[locale], profile = hero(state.xp), village = state.village;
+  const c = auth.session ? { ...realmCopy[locale], prototype: accountCopy[locale].prototype } : realmCopy[locale];
+  const e = expansionCopy[locale], profile = hero(state.xp), village = state.village;
   const target = selected ? village.levels[selected] + 1 : 0;
   const reason = selected ? buildReason(state, selected) : 'ready';
   const expeditionReason = exploreReason(state);
@@ -61,6 +87,7 @@ export function RealmPage() {
         <a href="/">{c.home}</a><a href="/tasks">{c.tasks}</a><a href="/realm" aria-current="page">{c.realm}</a>
       </nav>}>
         <label className="realm-theme">{c.theme}<select value={theme} onChange={e => setTheme(e.target.value)}><option value="light">{c.light}</option><option value="dark">{c.dark}</option></select></label>
+        <AuthPanel locale={locale} auth={auth}/>
         <LanguageSelector ariaLabel={c.language} locale={locale} onSelectLocale={setLocale}/>
       </AppToolbar>
       <main>
@@ -70,7 +97,7 @@ export function RealmPage() {
           </div>)}</section>
           <p className="realm-note">{c.note}<span aria-hidden="true"> ♥</span><img src={botanical} alt=""/></p>
         </header>
-        <SaveStatus store={store} view={persistence} locale={locale}/>
+        {saveStatus}
         <fieldset className="realm-game-controls" disabled={paused} aria-label={c.realm}>
         <RewardSimulator state={state} copy={c} onEvent={event => {
           void change(current => reward(current, event), next => c.outcomes[state.rewards.history.some(row => row.id === event.id) ? 'duplicate' : next.rewards.history[0].outcome]);
@@ -123,10 +150,10 @@ export function RealmPage() {
         </section>
         <details className="realm-rules"><summary>{c.rules}</summary><p>{c.rulesText}</p><p>{c.undoPolicy}</p></details>
         </fieldset>
-        <div className="realm-isolation"><p>{c.isolated}</p><button disabled={paused} onClick={() => resetDialog.current?.showModal()}>{c.reset}</button></div>
+        <div className="realm-isolation"><p>{auth.session ? accountCopy[locale].isolated : c.isolated}</p><button disabled={paused} onClick={() => resetDialog.current?.showModal()}>{c.reset}</button></div>
       </main>
     </div>
     <AppFooter locale={locale} createdByLabel={messages[locale].footer.createdBy} motto={messages[locale].footer.motto}/>
-    <dialog className="realm-reset" ref={resetDialog} aria-labelledby="realm-reset-heading" aria-describedby="realm-reset-description"><h2 id="realm-reset-heading">{c.resetConfirm}</h2><p id="realm-reset-description">{persistenceCopy[locale].reset}</p><form method="dialog"><button autoFocus>{c.cancel}</button><button disabled={paused} onClick={() => { void change(initialRealm, c.restored, true).then(next => { if (next) { setSelected('hall'); setRoute('gather'); } }); }}>{c.confirm}</button></form></dialog>
+    <dialog className="realm-reset" ref={resetDialog} aria-labelledby="realm-reset-heading" aria-describedby="realm-reset-description"><h2 id="realm-reset-heading">{c.resetConfirm}</h2><p id="realm-reset-description">{auth.session ? accountCopy[locale].reset : persistenceCopy[locale].reset}</p><form method="dialog"><button autoFocus>{c.cancel}</button><button disabled={paused} onClick={() => { void change(initialRealm, c.restored, true).then(next => { if (next) { setSelected('hall'); setRoute('gather'); } }); }}>{c.confirm}</button></form></dialog>
   </div>;
 }
