@@ -1,0 +1,25 @@
+Stage 8B.1 existing-application validation — 2026-12-14
+Baseline: b2a566125ef1cf94dd208f0105194b3dde18f478
+
+node node_modules/vitest/vitest.mjs run — exit 0
+RUN  v4.1.11 /home/vladan/Documents/Web development projects/carpe-acta
+
+
+ Test Files  66 passed (66)
+      Tests  676 passed (676)
+   Start at  18:58:57
+   Duration  25.80s (transform 16.39s, setup 0ms, import 39.70s, tests 194.43s, environment 89.85s)
+
+node node_modules/typescript/bin/tsc -b — exit 0
+(no diagnostics)
+
+node node_modules/vite/bin/vite.js build — exit 0
+315 modules transformed; production bundle generated.
+Nonblocking existing warning: some chunks exceed 500 kB after minification.
+
+node scripts/check-realm-build.mjs — exit 0
+Public Realm lazy page, persistent simulation, bilingual labels, 49 artwork files and direct route rewrites verified; development previews excluded.
+
+git diff --exit-code HEAD — exit 0 (tracked tree unchanged)
+git diff --check — exit 0
+No hosted or browser smoke tests were performed for this local-only phase.
