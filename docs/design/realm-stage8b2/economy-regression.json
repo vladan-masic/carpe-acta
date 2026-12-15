@@ -1,0 +1,91 @@
+{
+  "generatedTransitions": 6031,
+  "status": "PASS",
+  "scope": "isolated local PostgreSQL; no hosted connection or production integration",
+  "checks": [
+    {
+      "name": "Local server, hardened function settings, table RLS and role separation",
+      "milliseconds": 378
+    },
+    {
+      "name": "Exact legacy preservation, immutable recovery, once-only migration, reset/import denial",
+      "milliseconds": 3072
+    },
+    {
+      "name": "Original task rank, housekeeping, reopen/restore and zero entitlement immutability",
+      "milliseconds": 3816
+    },
+    {
+      "name": "Spent task/support reversal, partial repayment, restoration and repeated cycles",
+      "milliseconds": 8783
+    },
+    {
+      "name": "Focus aggregate thresholds, no three-day restriction, overlap reservations and corrections",
+      "milliseconds": 2293
+    },
+    {
+      "name": "Tip identities, undo, exact restore, one/day three/week and catalog validation",
+      "milliseconds": 1059
+    },
+    {
+      "name": "Order-dependent daily allocation, exhausted weekly budget and no cap replenishment",
+      "milliseconds": 4323
+    },
+    {
+      "name": "Actual concurrent CAS, identical retries, altered payload and uncertain response recovery",
+      "milliseconds": 606
+    },
+    {
+      "name": "Owner isolation, private helper denial, raw state injection and immutable records",
+      "milliseconds": 803
+    },
+    {
+      "name": "Concurrent last weekly units, immutable zero grants and original rank order",
+      "milliseconds": 1209
+    },
+    {
+      "name": "Anonymous identity, forged claims, integer overflow and deferred constraints",
+      "milliseconds": 480
+    },
+    {
+      "name": "Replay baseline plus ordered economic transactions reproduces wallet, XP and complete world",
+      "milliseconds": 1061
+    },
+    {
+      "name": "SQL / TypeScript complete chapter trace parity through real owner commands",
+      "milliseconds": 9563
+    },
+    {
+      "name": "SQL / TypeScript all categories, gates, prices, yields and denied actions",
+      "milliseconds": 4828
+    },
+    {
+      "name": "SQL exact correction examples: partial/full repayment, donor reversal and multiple debts",
+      "milliseconds": 833
+    },
+    {
+      "name": "Adversarial SQL transitions checked against independent oracle after every operation",
+      "milliseconds": 8291
+    },
+    {
+      "name": "Concurrent final-cap allocation and overlapping focus admission are serialized",
+      "milliseconds": 973
+    },
+    {
+      "name": "Invalid source payloads, historical/no-start sessions, rollback and durable queued evidence",
+      "milliseconds": 1623
+    },
+    {
+      "name": "Fixed account timezone, DST dates, weekly support and gross issuance period boundaries",
+      "milliseconds": 296
+    },
+    {
+      "name": "Affordable authoritative commands remain available during partial adjustment settlement",
+      "milliseconds": 598
+    }
+  ],
+  "parityCases": 7642,
+  "parityAllowed": 3401,
+  "parityDenied": 4241,
+  "accounts": 59
+}

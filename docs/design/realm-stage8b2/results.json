@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "disposable local PostgreSQL; source capture disabled in application; no hosted access",
+  "checks": [
+    {
+      "name": "Local-only database, FORCE RLS, private helpers, JWT owner derivation and no economic privileges",
+      "milliseconds": 1675
+    },
+    {
+      "name": "Pre-capture history, retained import/deletion identities and subtask separation",
+      "milliseconds": 2435
+    },
+    {
+      "name": "Task semantic completion, title/reorder edits, undo/restoration and permanent deletion identities",
+      "milliseconds": 4042
+    },
+    {
+      "name": "Imports, historical Done tasks, imported open tasks and old-client corrections",
+      "milliseconds": 2219
+    },
+    {
+      "name": "Source receipts: response-loss retry, changed payload, stale CAS and deterministic bulk ordering",
+      "milliseconds": 607
+    },
+    {
+      "name": "Direct writes cannot spoof provenance through JWT metadata, timestamps or headers; foreign rows denied",
+      "milliseconds": 1005
+    },
+    {
+      "name": "Focus server starts, admission, duration bounds, overlap, imports and separate task semantics",
+      "milliseconds": 2378
+    },
+    {
+      "name": "Concurrent overlapping confirmations and altered-payload retry races",
+      "milliseconds": 392
+    },
+    {
+      "name": "Focus correction versus archive, stale versions, restoration and deleted overlap reservations",
+      "milliseconds": 761
+    },
+    {
+      "name": "Tip catalog and occurrence identity, imports, repeated practices, undo and restoration",
+      "milliseconds": 645
+    },
+    {
+      "name": "Concurrent devices, same-request races, stale revisions and direct/bulk lock ordering",
+      "milliseconds": 1057
+    },
+    {
+      "name": "Generated source transitions preserve first eligibility and never create economic state",
+      "milliseconds": 10572
+    },
+    {
+      "name": "Outbox failure rolls source back; paused/failed worker retains events; concurrent replay exactly once",
+      "milliseconds": 595
+    },
+    {
+      "name": "Future legacy guards: stale preview, migration race, immutable recovery and old receipt rejection",
+      "milliseconds": 304
+    },
+    {
+      "name": "Legacy write versus activation serialization and source cutover lock ordering",
+      "milliseconds": 206
+    },
+    {
+      "name": "Bounded audit: full chapter command parity and deterministic materials/buildings/research/exploration/contracts recovery",
+      "milliseconds": 6583
+    },
+    {
+      "name": "Accounting corrections, partial repayment/restoration, checkpoint replay and pending-command barrier",
+      "milliseconds": 3802
+    }
+  ],
+  "accounts": 19,
+  "concurrentOperations": 41
+}

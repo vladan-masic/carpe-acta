@@ -1,0 +1,35 @@
+Stage 8B.2 final local validation — 2026-12-15
+Base / branch: 14e1951acdc75c5c652a57c433472d22a03a7842 / codex/realm-trusted-source-capture-local
+Stage 8B.2 uncommitted and unpushed. No hosted Supabase access.
+
+APPLICATION TESTS
+RUN  v4.1.11 /home/vladan/Documents/Web development projects/carpe-acta
+
+
+ Test Files  66 passed (66)
+      Tests  676 passed (676)
+   Start at  13:24:49
+   Duration  24.98s (transform 16.26s, setup 0ms, import 39.19s, tests 192.18s, environment 86.78s)
+
+TYPESCRIPT
+PASS (exit 0; no diagnostics)
+
+REALM BUILD GUARD
+Public Realm lazy page, persistent simulation, bilingual labels, 49 artwork files and direct route rewrites verified; development previews excluded.
+
+MY TASKS BUILD GUARD
+Production task route present; development task fixtures excluded.
+
+ISOLATION
+PASS: capture/authority excluded from source and bundle; tracked production files unchanged; original Realm migration unchanged and absent from runner; local files contain no credentials or database artifacts.
+
+PRODUCTION BUILD
+PASS: Vite 8.1.4, 315 modules. Existing >500 KiB chunk advisory only.
+Production /realm on Vercel and Netlify: HTTP 200; index-D2M5h-hT.js and index-DLnN8zqw.css match local build.
+
+POSTGRESQL
+Stage 8B.2: 17 groups; 19 disposable accounts; 41 concurrent operations; 80 generated source transitions — PASS.
+Stage 8B.1: 20 groups; 7642 parity cases (3401 allowed, 4241 rejected); 6031 generated accounting transitions; 59 disposable accounts — PASS.
+Both harnesses exited 0 and removed their clusters. No /tmp/carpe-realm8b1.* or /tmp/carpe-realm8b2.* directories remain.
+
+Static checks: bash syntax PASS; tracked Git diff empty; new-file whitespace PASS.
