@@ -1,0 +1,29 @@
+{
+  "applicationTests": 676,
+  "applicationFiles": 66,
+  "applicationStatus": "PASS",
+  "typescript": "PASS",
+  "productionBuild": "PASS",
+  "buildAdvisory": "Existing chunk above 500 kB",
+  "realmGuard": "PASS: public route, bilingual labels, 49 artworks and development exclusion",
+  "tasksGuard": "PASS: public task route and development exclusion",
+  "productionSourceAndDependencies": "Unchanged",
+  "hostedSupabase": "Not accessed",
+  "stage8b2PR": 45,
+  "stage8b2Merge": "7fdb83e47e5ee3d30c18ebcbe352e12cfe8c2ed0",
+  "publicRouteChecks": {
+    "vercel": 200,
+    "netlify": 200
+  },
+  "publicEntryAssets": [
+    "index-D2M5h-hT.js",
+    "index-DLnN8zqw.css"
+  ],
+  "authenticatedProductionTesting": "Not performed; not in local shadow scope",
+  "isolationGuard": "PASS",
+  "credentialPatternAndArtifactChecks": "PASS",
+  "remainingDisposableClusters": 0,
+  "stage8b3Committed": false,
+  "stage8b3Pushed": false,
+  "stage8b3Deployed": false
+}
