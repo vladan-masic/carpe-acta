@@ -1,0 +1,11 @@
+{
+  "local/realm-shadow/001-shadow.sql": "d98a6d1f09a302a26ce5f972918c0ff14e5e559b2cd9c596ddc9c48c10302a8b",
+  "local/realm-shadow/002-processor.sql": "ed17541a0b22b31c0641e2ba7c565b641ccefa27c160434990695dd02b43e752",
+  "local/realm-shadow/check-isolation.mjs": "e42547d9e9ecee73e9a929cb035e3e92840bb8bf8da05674f536d72902027a02",
+  "local/realm-shadow/fixtures.mjs": "8246448ac49b2570dd95686f67a41e7271601489013cd0a521ce639345a3bb72",
+  "local/realm-shadow/oracle.mjs": "b284a5319dd49b40c6a14561b7bed551c2bfd145c82a88fded6712704bb9c2a6",
+  "local/realm-shadow/replay.mjs": "6a05c23541bf6bfb117a3e1b0e525a5c78c7caa8e339d16318305c71405f6561",
+  "local/realm-shadow/run-local.sh": "9777a491709896912225df363287d30caae946000a7293bebc6b2c8109170989",
+  "local/realm-shadow/test-faults.sql": "a1ffe6700ea6844866f8dfb55b4eb2016ee7b28ba2740687c67f0bb618e79f0f",
+  "local/realm-shadow/verify.mjs": "c6134eabc74d83fff309f8b4259e76b21a3524e370f8661844a316dfe20084ba"
+}

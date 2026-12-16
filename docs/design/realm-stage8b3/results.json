@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "name": "Private roles, FORCE RLS, no spend/activation or source mutation privileges",
+      "milliseconds": 555
+    },
+    {
+      "name": "Task/tip/focus identities, clipped and zero grants, support corrections and exact restoration",
+      "milliseconds": 955
+    },
+    {
+      "name": "Focus comparison on identical online, offline, delayed, overlapping and legacy streams",
+      "milliseconds": 2162
+    },
+    {
+      "name": "Acceptance-day attribution, midnight/Monday/DST, delayed workers and all seven two-minute days",
+      "milliseconds": 1073
+    },
+    {
+      "name": "Deterministic randomized multiweek corrections, gross budgets, donor reversal and partial settlement",
+      "milliseconds": 10619
+    },
+    {
+      "name": "Competing activity order, exhausted weekly budgets, original zero awards and threshold aggregation",
+      "milliseconds": 2366
+    },
+    {
+      "name": "Actual versioned APIs: source saving independent of scoring, exact retries and ownership switching",
+      "milliseconds": 2032
+    },
+    {
+      "name": "Concurrent source devices, CAS bulk updates, identical and changed retries; concurrent workers",
+      "milliseconds": 1036
+    },
+    {
+      "name": "Worker failures never undo sources; poison pauses in order, preserves evidence and resumes safely",
+      "milliseconds": 1173
+    },
+    {
+      "name": "Rollback, response loss and actual backend termination leave atomic retryable effects",
+      "milliseconds": 631
+    },
+    {
+      "name": "Projection drift freezes scoring; reconstruction identifies and repairs the local test corruption",
+      "milliseconds": 536
+    },
+    {
+      "name": "Large history, bounded pages/checkpoints, digest tampering and complete deterministic reconstruction",
+      "milliseconds": 95781
+    }
+  ],
+  "stats": {
+    "oracleComparisons": 4078,
+    "concurrentCalls": 40,
+    "syntheticAccounts": 28
+  },
+  "focusComparison": [
+    {
+      "scenario": "online",
+      "strictCoins": 16,
+      "reportedCoins": 16,
+      "strictXP": 8,
+      "reportedXP": 8
+    },
+    {
+      "scenario": "offline-start",
+      "strictCoins": 0,
+      "reportedCoins": 16,
+      "strictXP": 0,
+      "reportedXP": 8
+    },
+    {
+      "scenario": "lost-confirmation",
+      "strictCoins": 16,
+      "reportedCoins": 16,
+      "strictXP": 8,
+      "reportedXP": 8
+    },
+    {
+      "scenario": "twelve-hour-disconnect",
+      "strictCoins": 0,
+      "reportedCoins": 16,
+      "strictXP": 0,
+      "reportedXP": 8
+    },
+    {
+      "scenario": "bounded-fabrication",
+      "strictCoins": 0,
+      "reportedCoins": 16,
+      "strictXP": 0,
+      "reportedXP": 8
+    },
+    {
+      "scenario": "future-end",
+      "strictCoins": 0,
+      "reportedCoins": 0,
+      "strictXP": 0,
+      "reportedXP": 0
+    },
+    {
+      "scenario": "older-than-seven-days",
+      "strictCoins": 0,
+      "reportedCoins": 0,
+      "strictXP": 0,
+      "reportedXP": 0
+    },
+    {
+      "scenario": "historical-import",
+      "strictCoins": 0,
+      "reportedCoins": 0,
+      "strictXP": 0,
+      "reportedXP": 0
+    },
+    {
+      "scenario": "old-client",
+      "strictCoins": 0,
+      "reportedCoins": 0,
+      "strictXP": 0,
+      "reportedXP": 0
+    }
+  ],
+  "largerHistory": {
+    "events": 2500,
+    "pages": 157,
+    "checkpointRevision": 256,
+    "checkpointRows": 274,
+    "maxDeltaRows": 5,
+    "storage": {
+      "deltaBytes": 1316872,
+      "headerBytes": 3675917,
+      "sourceBytes": 612500,
+      "receiptBytes": 580000,
+      "projectionRows": 2637
+    }
+  }
+}
