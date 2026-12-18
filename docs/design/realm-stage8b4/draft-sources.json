@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "local/realm-readiness/preflight.sql": "b8d38863f3028582af9c53343449903fc77d8647a68be230032891131d5a9b1d",
+    "supabase/migrations/202610190001_task_conflict_response.sql": "d3ec68e2a0eed5c59f88778bee67d5b3ef249cc41a4e1a0e2b708c54d32be43d",
+    "supabase/migrations/202611040001_focus_history.sql": "70018b64c8c15ef73029dace9ef35c1fb73594da2c34b3ea1100195fff5fc41f",
+    "supabase/migrations/202612120001_realm_account.sql": "0734f9cf88f4104ada197e1ab182a988d730f8fc0dcc02a0da9c55da4c28694c",
+    "local/realm-authority/001-core.sql": "0aa33e0b3aef86b86689dc59ab96c182003de5d2ef516cbd2b8e79f782fdad3e",
+    "local/realm-authority/002-accounting.sql": "841dafa83a16796f1c4f841c25005b28474d8a1d329bf26fe8c2b6ab44c77df1",
+    "local/realm-authority/003-world.sql": "ba8c62b9f9985f824c2ac3a0c9e3d3454ea7ebe23cb1a3fecd8c67d3c79a88fd",
+    "local/realm-capture/001-capture.sql": "d99a6fac0003d8c9f2912ee334521f2cbd31bd7d56e54f0f448dd5530d728f11",
+    "local/realm-capture/002-api.sql": "206d1cfdcc94bc1bf9843fe3b73e85f80d8596c8ce322e2a20254ba7253797be",
+    "local/realm-readiness/ops-bootstrap.sql": "f2f8f9d8759ca3a9d2bbdd0dda285ba3da78729dc6fb6a47d206446056aa5fa6",
+    "local/realm-capture/003-audit.sql": "5a818e32162abbf9749e4530bdd5f557d9517ac94a69c932a12214fac8be06c6",
+    "local/realm-shadow/001-shadow.sql": "d98a6d1f09a302a26ce5f972918c0ff14e5e559b2cd9c596ddc9c48c10302a8b",
+    "local/realm-shadow/002-processor.sql": "ed17541a0b22b31c0641e2ba7c565b641ccefa27c160434990695dd02b43e752",
+    "local/realm-readiness/checkpoint.sql": "8c25a157194c930b32617aeb40e203eea1bad6a074c2ed2cb39c57ecf0cd5718",
+    "local/realm-readiness/boundary.sql": "069605e4d4f5d8907ca320dce53e711f5e045afc0fd40832b7182e5b4c228a52",
+    "local/realm-readiness/worker.sql": "a168e21c9309aa33e96b4f3bc24ecb63e8193770449cd5ecfce1c93145a17120",
+    "local/realm-readiness/erasure.sql": "e0ed458c0e66fc378ddb5a38603403b873385ec1bbbad79c35b5a0cdf0832fb2",
+    "src/data/tips.ts": "3d4da48ecfea801ab061f761bb5febd0448cec6d24930c3ff1743147d7eda239"
+  },
+  "draftSha256": "5828e272e86b1cde7e140230fad8a5b58c554de71acbbb6f8c504790344a6240"
+}

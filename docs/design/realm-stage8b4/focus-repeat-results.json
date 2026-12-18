@@ -1,0 +1,31 @@
+{
+  "conditions": "Five fresh Vitest processes, serial execution, no concurrent database or build workload; unchanged production code and test expectations.",
+  "runs": [
+    {
+      "run": 1,
+      "tests": "7 passed (7)",
+      "duration": "4.05s (transform 254ms, setup 0ms, import 391ms, tests 3.07s, environment 488ms)"
+    },
+    {
+      "run": 2,
+      "tests": "7 passed (7)",
+      "duration": "3.96s (transform 239ms, setup 0ms, import 359ms, tests 3.01s, environment 488ms)"
+    },
+    {
+      "run": 3,
+      "tests": "7 passed (7)",
+      "duration": "3.99s (transform 237ms, setup 0ms, import 362ms, tests 3.03s, environment 503ms)"
+    },
+    {
+      "run": 4,
+      "tests": "7 passed (7)",
+      "duration": "4.28s (transform 290ms, setup 0ms, import 429ms, tests 3.17s, environment 564ms)"
+    },
+    {
+      "run": 5,
+      "tests": "7 passed (7)",
+      "duration": "3.99s (transform 265ms, setup 0ms, import 398ms, tests 3.01s, environment 484ms)"
+    }
+  ],
+  "earlierFailure": "Original failure log unavailable; cause not established. No failure reproduced in these five controlled runs."
+}
