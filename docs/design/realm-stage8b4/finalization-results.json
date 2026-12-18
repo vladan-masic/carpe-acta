@@ -1,0 +1,47 @@
+[
+  {
+    "check": "authority",
+    "exit": 0,
+    "seconds": 42.813
+  },
+  {
+    "check": "capture",
+    "exit": 0,
+    "seconds": 29.303
+  },
+  {
+    "check": "shadow",
+    "exit": 0,
+    "seconds": 114.556
+  },
+  {
+    "check": "readiness",
+    "exit": 0,
+    "seconds": 94.914
+  },
+  {
+    "check": "application",
+    "exit": 0,
+    "seconds": 21.603
+  },
+  {
+    "check": "typescript",
+    "exit": 0,
+    "seconds": 0.497
+  },
+  {
+    "check": "build",
+    "exit": 0,
+    "seconds": 0.514
+  },
+  {
+    "check": "realm-guard",
+    "exit": 0,
+    "seconds": 0.197
+  },
+  {
+    "check": "tasks-guard",
+    "exit": 0,
+    "seconds": 0.03
+  }
+]

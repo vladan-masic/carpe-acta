@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "name": "Unexpected existing RPC body changes stop preflight before installing objects",
+      "milliseconds": 147
+    },
+    {
+      "name": "Unsupported historical identifiers stop the entire installation without truncation",
+      "milliseconds": 143
+    },
+    {
+      "name": "Existing synthetic tasks, imports, focus receipts, null starts and V1 operation receipts are preserved",
+      "milliseconds": 377
+    },
+    {
+      "name": "Additive draft installs on all 12 existing migrations and fences a concurrent old-client write",
+      "milliseconds": 2530
+    },
+    {
+      "name": "Real PostgREST signature, audience, expiry, missing identity and role-boundary enforcement",
+      "milliseconds": 25
+    },
+    {
+      "name": "Feature-disabled old API and V1 village behavior; no retrospective completed task rewards",
+      "milliseconds": 228
+    },
+    {
+      "name": "Offline focus submission, exact receipt retry, history-ineligible saves and account switching",
+      "milliseconds": 444
+    },
+    {
+      "name": "Source atomic capture failure and worker-independent commit, legacy direct corrections",
+      "milliseconds": 208
+    },
+    {
+      "name": "Concurrent worker leasing, bounded delivery, exact-once scoring, kill switch and fencing",
+      "milliseconds": 137
+    },
+    {
+      "name": "Direct-write provenance spoofing, owner isolation and internal RLS/permission audit",
+      "milliseconds": 624
+    },
+    {
+      "name": "Committed lease survives backend death; expired leases are fenced and replay is exact",
+      "milliseconds": 335
+    },
+    {
+      "name": "External lease telemetry, repeated-crash ceiling and explicit owner-scoped recovery",
+      "milliseconds": 273
+    },
+    {
+      "name": "Poison isolation, exponential backoff, explicit resume and application backout",
+      "milliseconds": 568
+    },
+    {
+      "name": "12,000 historical transitions with rich village state, partial adjustments and bounded audit rows",
+      "milliseconds": 26691
+    },
+    {
+      "name": "Pinned paged checkpoints, interrupted page transaction, concurrent appends and immutable manifests",
+      "milliseconds": 17014
+    },
+    {
+      "name": "Disk-backed checkpoint recovery equals complete audit replay; tamper, omission and reorder rejection",
+      "milliseconds": 1167497
+    },
+    {
+      "name": "Auth account erasure clears only that synthetic owner and its shadow/checkpoint evidence",
+      "milliseconds": 3077
+    }
+  ],
+  "metrics": {
+    "realGateway": true,
+    "largeHistory": {
+      "historicalTransitions": 12000,
+      "seedMilliseconds": 26477,
+      "maxSeedHeapBytes": 18506456,
+      "note": "Approved economic reducer plus bounded audit, synthetic historical facts; not 12,000 reward-bearing task completions.",
+      "checkpoint": {
+        "milliseconds": 16672,
+        "pages": 376,
+        "rows": 12015,
+        "maxObservedPageBytes": 10456,
+        "maxHeapBytes": 21496400
+      },
+      "recovery": {
+        "checkpointAndTailMilliseconds": 11411,
+        "fullReplayMilliseconds": 1155934,
+        "maxHeapBytes": 44282392,
+        "processMaxRssKiB": 190396,
+        "rows": 12079,
+        "revision": 12070,
+        "sqliteBytes": 4108288
+      },
+      "storage": {
+        "auditRowBytes": 4567033,
+        "databaseBytes": 54867647,
+        "auditHeaderBytes": 14952025,
+        "checkpointPageBytes": 4237972
+      }
+    }
+  }
+}
